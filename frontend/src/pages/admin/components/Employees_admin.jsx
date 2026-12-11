@@ -76,6 +76,7 @@ export default function Employees_admin() {
             <div className="flex gap-1.5">
               <Buttons
                 text="Promote"
+                style="bg-clear"
                 load_state={submitting_email === em?.email}
                 disabled={
                   submitting_email === em?.email || em?.role === "manager"
@@ -87,6 +88,7 @@ export default function Employees_admin() {
               />
               <Buttons
                 text="Demote"
+                style="bg-alert"
                 load_state={submitting_email === em?.email}
                 disabled={
                   submitting_email === em?.email || em?.role === "worker"

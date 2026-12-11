@@ -11,11 +11,11 @@ const stats = {
   alert: "text-alert",
 };
 
-export default function Stat({ label, counter, caption, style = "" }) {
+export default function Stat({ label, counter, style = "" }) {
   return (
-    <div className="flex flex-col border rounded-lg px-5 py-3 ">
+    <div className="flex justify-between border-b border-line-strong px-2 py-1 ">
       <span
-        className={`${stats[style] || "text"} text-md flex items-center gap-1`}
+        className={`${stats[style] || "text"} text-sm flex items-center gap-1`}
       >
         <span
           className={`${dot[style] || "bg-mark"} h-1.5 w-1.5 shrink-0  rounded-full `}
@@ -23,7 +23,6 @@ export default function Stat({ label, counter, caption, style = "" }) {
         {label}
       </span>
       <span className={`${stats[style] || "text"} text-2xl`}>{counter}</span>
-      <span className={`text-muted text-xs`}>{caption}</span>
     </div>
   );
 }

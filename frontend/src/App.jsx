@@ -25,6 +25,7 @@ import {
   Tasks,
   Employees_admin,
   Employees_manager,
+  Admin_dashboard
 } from "./index.js";
 
 export default function App() {
@@ -65,7 +66,7 @@ export default function App() {
                 <Route element={<Admin_protected_route />}>
                   <Route path={"/admin"} element={<Admin />}>
                     <Route index element={<Navigate to="dashboard" replace />} />
-                    <Route path="/admin/dashboard" element={<Dashboard />} />
+                    <Route path="/admin/dashboard" element={<Admin_dashboard />} />
                     <Route path={"/admin/profile/change-password"} element={<Pass_change />} />
                     <Route path="/admin/tasks" element={<Tasks />} />
                     <Route path="/admin/tasks/create" element={<Task_creation />} />

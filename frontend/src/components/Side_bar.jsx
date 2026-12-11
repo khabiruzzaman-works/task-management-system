@@ -2,6 +2,7 @@ import { NavLink, useNavigate } from "react-router-dom";
 import Buttons from "./buttons/buttons";
 import { useAuth } from "../context/Auth.context";
 import Loading_screen from "./pages/Loading_screen";
+import { LayoutDashboard, ListChecks, LogOut, RotateCcwKey, UserGroup } from "lucide-react";
 
 const role_label = {
   admin: "Administrator",
@@ -12,24 +13,31 @@ const role_label = {
 const link_idle = "text-muted hover:bg-overlay hover:text-primary";
 const link_active = "bg-overlay text-primary border-line-strong";
 
-function Side_link({ to, end, children }) {
+function Make_status_icon({ status: Name, size = 14, strokeWidth = 3, className="",...handler }) {
+
+  return  <Name   size={size} strokeWidth={strokeWidth} className={`${className}`} {...handler}/>
+
+}
+
+
+function Side_link({ to, end, icon: Icon, children }) {
   return (
     <NavLink
       to={to}
       end={end}
-      className={(function ({ isActive }) {
-        return ` ${isActive ? link_active : link_idle} flex items-center gap-2 rounded px-3 py-2 text-sm border border-transparent transition-colors duration-200`
-      })}
+      className={function ({ isActive }) {
+        return ` ${isActive ? link_active : link_idle} flex items-center gap-2  px-3 py-2 text-sm border border-transparent transition-colors duration-200`;
+      }}
     >
       {function ({ isActive }) {
         return (
           <>
-            <span
-              className={isActive ? "text-mark" : "text-faint"}
-              aria-hidden="true"
-            >
-              [&gt;]
-            </span>
+            {Icon && (
+              <Icon
+                className={`size-4 shrink-0 ${isActive ? "text-mark" : "text-faint"}`}
+                aria-hidden="true"
+              />
+            )}
             {children}
           </>
         );
@@ -47,62 +55,50 @@ export default function Side_bar({ logout_handler }) {
   const initial = (user?.name || "?").trim().charAt(0);
 
   return (
-    <aside className="sticky top-0 flex h-screen w-64 shrink-0 flex-col justify-between border-r border-line bg-sunken">
+    <aside className="sticky top-0 flex h-screen w-64 shrink-0 flex-col justify-between border-r border-line ">
       <div className="flex flex-col gap-6 p-4">
         <div className="flex items-center gap-2 px-1 pt-1 font-bold text-primary">
-          <span className="text-mark">[#]</span>
           <h1 className="text-primary font-bold leading-tight">
             Task Management System
           </h1>
         </div>
 
         <nav className="flex flex-col gap-1" aria-label="Main">
-          <p className="px-3 pb-1 text-xs uppercase tracking-widest text-faint">
-            Workspace
-          </p>
-          <Side_link to={`/${user?.role}/dashboard`} end>
+          <Side_link to={`/${user?.role}/dashboard`} icon={LayoutDashboard} end>
             Dashboard
           </Side_link>
-          <Side_link to={`/${user?.role}/tasks`} end>
+          <Side_link to={`/${user?.role}/tasks`} icon={ListChecks } end>
             Tasks
           </Side_link>
           {user?.role !== "worker" && (
-            <Side_link to={`/${user?.role}/employees`}>Employees</Side_link>
+            <Side_link to={`/${user?.role}/employees`} icon={UserGroup }>Employees</Side_link>
           )}
         </nav>
       </div>
 
-      <div className="flex flex-col gap-3 border-t border-line p-4">
+      <div className="flex gap-3 border-t border-line p-4">
         <div className="flex items-center gap-3 min-w-0">
           <span
-            className="grid size-9 shrink-0 place-items-center rounded border border-line-strong bg-raised text-sm font-bold uppercase text-primary"
+            className="grid size-8 shrink-0 place-items-center rounded border border-line-strong bg-raised text-sm font-bold uppercase text-primary"
             aria-hidden="true"
           >
             {initial}
           </span>
-          <div className="flex min-w-0 flex-col leading-tight">
+          <div className="flex  min-w-0 flex-col leading-tight">
             <span className="truncate text-sm text-primary">{user?.name}</span>
             <span className="truncate text-xs text-faint">
               {role_label[user?.role] ?? user?.role}
             </span>
           </div>
         </div>
-        <Buttons
-          variant="secondary"
-          size="sm"
-          style="w-full"
-          text="Logout"
-          onClick={logout_handler}
-        />
-        <Buttons
-          variant="ghost"
-          size="sm"
-          style="w-full"
-          text="Password Change"
-          onClick={function () {
-            navigate(`/${user?.role}/profile/change-password`)
-          }}
-        />
+
+
+        <div className="flex ">
+      <Make_status_icon status={LogOut} size={40}  className="px-2.5 py-1.5 cursor-pointer hover:bg-overlay" onClick={logout_handler}/>
+      <Make_status_icon status={RotateCcwKey} size={40}  className="px-2.5 py-1.5 cursor-pointer hover:bg-overlay" onClick={logout_handler}/>
+        </div>
+
+
       </div>
     </aside>
   );

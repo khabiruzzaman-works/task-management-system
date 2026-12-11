@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ash design system</title>
+<link rel="stylesheet" href="ash.css">
+<script>
+/* apply the saved look before the page paints, so there is no flash */
+try {
+  const h = document.documentElement, t = localStorage.getItem("ash-theme");
+  if (t) h.dataset.theme = t;
+} catch (e) {}
+</script>
+</head>
+<body>
+<main class="page">
+<div class="container stack" style="gap:var(--space-6)">
+
+  <header class="page-header">
+    <div>
+      <h1>Ash</h1>
+      <p class="muted">A quiet machine.</p>
+    </div>
+    <div class="row">
+      <button class="btn btn-sm" id="theme" type="button">Light / dark</button>
+    </div>
+  </header>
+
+  <section class="stack">
+    <h2>Buttons</h2>
+    <div class="row">
+      <button class="btn btn-primary">Primary</button>
+      <button class="btn btn-accent">Accent</button>
+      <button class="btn">Default</button>
+      <button class="btn btn-outline">Outline</button>
+      <button class="btn btn-ghost">Ghost</button>
+      <button class="btn btn-danger">Danger</button>
+      <button class="btn btn-success">Success</button>
+      <button class="btn" disabled>Disabled</button>
+    </div>
+  </section>
+
+  <section class="stack">
+    <h2>Stats</h2>
+    <div class="grid-stats">
+      <div class="stat"><span class="label label-caps">Total</span><span class="stat-value">12</span><span class="faint">all tasks</span></div>
+      <div class="stat"><span class="label label-caps">In progress</span><span class="stat-value">4</span><span class="faint">being worked on</span></div>
+      <div class="stat"><span class="label label-caps">Submitted</span><span class="stat-value" style="color:var(--warn)">3</span><span class="faint">waiting for approval</span></div>
+      <div class="stat"><span class="label label-caps">Approved</span><span class="stat-value" style="color:var(--clear)">5</span><span class="faint">finished</span></div>
+    </div>
+  </section>
+
+  <section class="stack">
+    <h2>Task cards</h2>
+    <article class="card card-hover card-edge edge-warn row row-between">
+      <div style="min-width:0">
+        <div class="row" style="gap:var(--space-2)"><span class="dot dot-warn pulse"></span><h3 class="truncate">Fix login redirect</h3></div>
+        <p class="muted">Worker: Sara. Manager: Imran.</p>
+      </div>
+      <div class="row"><span class="tag tag-mark">high</span><span class="tag tag-warn">submitted</span><button class="btn btn-sm">Edit</button></div>
+    </article>
+    <article class="card card-hover card-edge edge-info row row-between">
+      <div style="min-width:0">
+        <div class="row" style="gap:var(--space-2)"><span class="dot dot-info pulse"></span><h3 class="truncate">Write the API docs</h3></div>
+        <p class="muted">Worker: not assigned yet.</p>
+      </div>
+      <div class="row"><span class="tag">low</span><span class="tag tag-info">in progress</span><button class="btn btn-sm">Edit</button></div>
+    </article>
+  </section>
+
+  <section class="stack">
+    <h2>Form</h2>
+    <form class="card stack container-narrow" style="margin:0" onsubmit="return false">
+      <div><label class="label" for="t">Title</label><input id="t" class="input" placeholder="Task title"></div>
+      <div><label class="label" for="d">Description</label><textarea id="d" class="textarea" placeholder="What needs to be done"></textarea></div>
+      <div><label class="label" for="p">Priority</label><select id="p" class="select"><option>high</option><option>low</option><option>urgent</option></select></div>
+      <div><label class="label" for="e">Email</label><input id="e" class="input input-error" value="not-an-email"><p class="field-error">Use your organisation email.</p></div>
+      <div class="row" style="justify-content:flex-end"><button class="btn btn-ghost" type="button">Cancel</button><button class="btn btn-primary" type="submit">Save</button></div>
+    </form>
+  </section>
+
+  <section class="stack">
+    <h2>Empty and error states</h2>
+    <div class="empty"><h3 class="empty-title">No tasks yet</h3><p class="muted">Create one and assign it to a manager to get started.</p></div>
+    <div class="empty empty-error"><h3 class="empty-title">Couldn't find the task</h3><p class="muted">It may have been canceled or moved.</p></div>
+  </section>
+
+  <section class="stack">
+    <h2>Overlays</h2>
+    <div class="row">
+      <button class="btn" id="open-modal" type="button">Open modal</button>
+      <button class="btn" id="show-toast" type="button">Show toast</button>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<div class="modal-backdrop" id="modal" hidden>
+  <div class="modal stack" role="dialog" aria-modal="true" aria-labelledby="mt">
+    <h2 id="mt">Cancel this task?</h2>
+    <p class="muted">Canceled tasks are final. This cannot be undone.</p>
+    <div class="row" style="justify-content:flex-end"><button class="btn btn-ghost" id="close-modal" type="button">Keep it</button><button class="btn btn-danger" type="button">Cancel task</button></div>
+  </div>
+</div>
+
+<div class="toast-area" id="toasts" role="status" aria-live="polite"></div>
+
+<script>
+const h = document.documentElement, $ = id => document.getElementById(id);
+function save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+$("theme").onclick = () => { h.dataset.theme = h.dataset.theme === "light" ? "dark" : "light"; save("ash-theme", h.dataset.theme); };
+$("open-modal").onclick = () => { $("modal").hidden = false; $("close-modal").focus(); };
+const close = () => { $("modal").hidden = true; };
+$("close-modal").onclick = close;
+$("modal").onclick = e => { if (e.target === $("modal")) close(); };
+document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+$("show-toast").onclick = () => {
+  const t = document.createElement("div"); t.className = "toast toast-success"; t.textContent = "Task is created";
+  $("toasts").appendChild(t); setTimeout(() => t.remove(), 3000);
+};
+</script>
+</body>
+</html>

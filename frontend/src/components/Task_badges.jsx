@@ -13,10 +13,13 @@ const STATUS_TAG = {
   canceled: "",
 };
 
-export function Priority_tag({ priority }) {
+export function Priority_tag({ priority, status }) {
+const is_valid_status = ["approved" ,"rejected" ,"canceled"]
+
+  const style = is_valid_status.includes(status) ? "text-faint" : PRIORITY_TAG[priority];
   return (
-    <span className={`tag capitalize ${PRIORITY_TAG[priority] ?? ""}`}>
-      {priority === "urgent" && <span className="mr-1.5">[!]</span>}
+    <span className={`text-xs capitalize ${style ?? ""}`}>
+      {priority === "urgent" && !is_valid_status.includes(status) && <span className="mr-1">!</span>}
       {priority.trim() ?? ""}
     </span>
   );
@@ -24,8 +27,8 @@ export function Priority_tag({ priority }) {
 
 export function Status_tag({ status }) {
   return (
-    <span className={`tag capitalize ${STATUS_TAG[status] ?? ""}`}>
-      {status.trim() ?? ""}
+    <span className={`capitalize ${STATUS_TAG[status] ?? ""}`}>
+      {status === "in_progress" ? "In progress" : status.trim() ?? ""}
     </span>
   );
 }
