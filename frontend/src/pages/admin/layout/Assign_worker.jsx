@@ -41,79 +41,90 @@ export default function Assign_worker() {
   });
 
   return (
-    <div className="w-full flex flex-col justify-end">
-      <Buttons
-        variant="ghost"
-        size="sm"
-        text={"Back to panel"}
-        onClick={function () {
-          navigate("/admin/employees", { replace: true });
-        }}
-      />
+    <div className="px-[20vw] flex flex-col gap-2.5 mt-10">
+      <div>
+        <Buttons
+          variant="secondary"
+          size="sm"
+          text="Back to panel"
+          onClick={function () {
+            navigate("/admin/employees", { replace: true });
+          }}
+        />
+      </div>
 
-      <form onSubmit={submit_handler} className="card form-card mt-3">
-        <div className="form-body">
-          <div className="pair">
-            <div>
-              <label className="label label-caps" htmlFor="worker">
-                worker
-              </label>
-              <select
-                id="worker"
-                className="select"
-                value={worker_email}
-                onChange={(e) => set_worker_email(e.target.value)}
-                required
-              >
-                <option value="">select a worker</option>
-                {workers.map((w) => (
-                  <option key={w._id} value={w.email}>
-                    {w.name}
-                  </option>
-                ))}
-              </select>
-            </div>
+      <h1 className="text-2xl">Assign worker</h1>
 
-            <span className="pair-arrow" aria-hidden="true">
-              [&gt;]
-            </span>
-
-            <div>
-              <label className="label label-caps" htmlFor="manager">
-                manager
-              </label>
-              <select
-                id="manager"
-                className="select"
-                value={manager_email}
-                onChange={(e) => set_manager_email(e.target.value)}
-                required
-              >
-                <option value="">select a manager</option>
-                {managers.map((m) => (
-                  <option key={m._id} value={m.email}>
-                    {m.name}
-                  </option>
-                ))}
-              </select>
-            </div>
+      <form
+        onSubmit={submit_handler}
+        className="flex flex-col gap-6 max-w-xl rounded border bg-surface/40 p-6"
+      >
+        <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-4">
+          <div className="flex flex-col gap-1.5">
+            <label
+              className="text-xs uppercase tracking-wide text-muted"
+              htmlFor="worker"
+            >
+              worker
+            </label>
+            <select
+              id="worker"
+              className="h-10 w-full cursor-pointer rounded border bg-surface px-3 text-base text-secondary transition-colors duration-200 hover:border-muted"
+              value={worker_email}
+              onChange={(e) => set_worker_email(e.target.value)}
+              required
+            >
+              <option value="">select a worker</option>
+              {workers.map((w) => (
+                <option key={w._id} value={w.email}>
+                  {w.name}
+                </option>
+              ))}
+            </select>
           </div>
 
-          {workers.length === 0 && (
-            <p className="notice muted text-sm">
-              Every worker already has a manager.
-            </p>
-          )}
+          <span
+            className="flex h-10 items-center font-mono text-muted"
+            aria-hidden="true"
+          >
+            [&gt;]
+          </span>
+
+          <div className="flex flex-col gap-1.5">
+            <label
+              className="text-xs uppercase tracking-wide text-muted"
+              htmlFor="manager"
+            >
+              manager
+            </label>
+            <select
+              id="manager"
+              className="h-10 w-full cursor-pointer rounded border bg-surface px-3 text-base text-secondary transition-colors duration-200 hover:border-muted"
+              value={manager_email}
+              onChange={(e) => set_manager_email(e.target.value)}
+              required
+            >
+              <option value="">select a manager</option>
+              {managers.map((m) => (
+                <option key={m._id} value={m.email}>
+                  {m.name}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
 
-        <div className="form-actions">
-          <button
+        {workers.length === 0 && (
+          <p className="text-sm text-muted">Every worker already has a manager.</p>
+        )}
+
+        <div className="flex justify-end gap-3">
+          <Buttons
             type="submit"
-            className="btn btn-md btn-primary"
-            disabled={submitting}
-          >
-            {submitting ? "Assigning..." : "Assign"}
-          </button>
+            text="Assign"
+            load_state={submitting}
+            loading="Assigning..."
+          />
         </div>
       </form>
     </div>

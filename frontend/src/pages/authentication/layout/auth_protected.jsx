@@ -31,7 +31,7 @@ export default function Auth_protected_route() {
   return (
     <Tasks_Provider>
       <div className="flex w-full min-h-screen">
-        <Side_bar logger={user} logout_handler={logout_handler} />
+        <Side_bar logout_handler={logout_handler} />
         <Outlet />
       </div>
     </Tasks_Provider>

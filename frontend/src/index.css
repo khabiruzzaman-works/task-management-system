@@ -1,5 +1,2 @@
 @import "tailwindcss";
-@import "./ash/tokens.css";
-@import "./ash/base.css" layer(base);
-@import "./ash/components.css" layer(components);
-@import "./ash/tailwind.css";
+@import "./ash-colors.css";

@@ -25,7 +25,8 @@ import {
   Tasks,
   Employees_admin,
   Employees_manager,
-  Admin_dashboard
+  Admin_dashboard,
+  Manager_dashboard,
 } from "./index.js";
 
 export default function App() {

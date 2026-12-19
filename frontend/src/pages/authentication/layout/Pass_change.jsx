@@ -61,18 +61,21 @@ export default function Pass_change() {
 
   return (
 
-      <div className="container container-narrow">
-      <Buttons variant="ghost" text={"Back to panel"} onClick={go_back} />
+    <div className="flex flex-col gap-10 px-[25vw] mt-28 ">
+      <div className="flex justify-between">
+      <Buttons variant="secondary" text={"Back to panel"} onClick={go_back} style="max-w-min" />
+      <h2 className="text-primary text-lg capitalize text-center">Change password</h2>
+      </div>
 
-        <form onSubmit={password_changer} className="card form-card">
-          <div className="form-body">
-            <div>
-              <label className="label label-caps" htmlFor="current_password">
+        <form onSubmit={password_changer} className="w-full flex flex-col justify-center items-center">
+          <div className="w-full flex flex-col gap-5 justify-center items-center">
+            <div className="w-full flex flex-col gap-0.5">
+              <label className="text-xs text-muted capitalize" htmlFor="current_password">
                 old password
               </label>
               <input
                 id="current_password"
-                className="input"
+                className="text-primary outline-none border px-1.5 py-1 placeholder:text-muted/40 focus:border-primary transition"
                 type="password"
                 name="current_password"
                 placeholder="••••••••"
@@ -84,14 +87,14 @@ export default function Pass_change() {
               />
             </div>
 
-            <div className="form-split">
-              <div>
-                <label className="label label-caps" htmlFor="new_password">
+
+              <div className="w-full flex flex-col gap-0.5">
+                <label className="text-xs text-muted capitalize" htmlFor="new_password">
                   new password
                 </label>
                 <input
                   id="new_password"
-                  className="input"
+                  className="text-primary outline-none border px-1.5 py-1 placeholder:text-muted/40 focus:border-primary transition"
                   type="password"
                   name="new_password"
                   placeholder="8 to 72 characters"
@@ -103,16 +106,16 @@ export default function Pass_change() {
                 />
               </div>
 
-              <div>
+              <div className="w-full flex flex-col gap-0.5">
                 <label
-                  className="label label-caps"
+                  className="text-xs text-muted capitalize"
                   htmlFor="new_password_again"
                 >
                   retype new password
                 </label>
                 <input
                   id="new_password_again"
-                  className="input"
+                  className="text-primary outline-none border px-1.5 py-1 placeholder:text-muted/40 focus:border-primary transition"
                   type="password"
                   name="new_password_again"
                   placeholder="••••••••"
@@ -123,24 +126,24 @@ export default function Pass_change() {
                   required
                 />
               </div>
-            </div>
+
           </div>
 
-          <div className="form-actions">
-            <button
-              type="button"
-              className="btn btn-md btn-ghost"
-              onClick={go_back}
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              className="btn btn-md btn-primary"
-              disabled={submitting}
-            >
-              {submitting ? "Changing..." : "Change password"}
-            </button>
+        <div className="w-full flex justify-between mt-5">
+          <Buttons
+            variant="secondary"
+            text={"Cancel"}
+            onClick={go_back}
+          />
+
+           <Buttons
+            type="submit"
+            variant="primary"
+            load_state={submitting}
+            text={"Change Password"}
+            loading="Changing..."
+          />
+
           </div>
         </form>
       </div>

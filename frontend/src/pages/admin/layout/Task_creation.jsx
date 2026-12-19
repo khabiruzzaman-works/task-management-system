@@ -48,124 +48,146 @@ export default function Task_creation() {
   }
 
   return (
-    <div className="w-full flex flex-col ">
-      <Buttons
-        variant="ghost"
-        text={"Back to panel"}
-        onClick={function () {
-          navigate("/admin/tasks");
-        }}
-      />
+    <div className="px-[20vw] flex flex-col gap-2.5 mt-10">
+      <div>
+        <Buttons
+          variant="secondary"
+          size="sm"
+          text="Back to panel"
+          onClick={function () {
+            navigate("/admin/tasks");
+          }}
+        />
+      </div>
 
-      <form onSubmit={submit_handler} className="card form-card">
-        <div className="form-body">
-          <div>
-            <label className="label label-caps" htmlFor="title">
-              title
-            </label>
-            <input
-              id="title"
-              className="input"
-              type="text"
-              name="title"
-              placeholder="Task title"
-              value={task_form.title}
-              onChange={input_handler}
-              required
-            />
-          </div>
+      <h1 className="text-2xl">Create task</h1>
 
-          <div>
-            <label className="label label-caps" htmlFor="description">
-              description
-            </label>
-            <textarea
-              id="description"
-              className="textarea"
-              rows={4}
-              name="description"
-              placeholder="What needs to be done"
-              value={task_form.description}
-              onChange={input_handler}
-              required
-            />
-          </div>
+      <form
+        onSubmit={submit_handler}
+        className="flex flex-col gap-6 max-w-xl rounded border bg-surface/40 p-6"
+      >
+        <div className="flex flex-col gap-1.5">
+          <label
+            className="text-xs uppercase tracking-wide text-muted"
+            htmlFor="title"
+          >
+            title
+          </label>
+          <input
+            id="title"
+            className="h-10 w-full rounded border bg-surface px-3 text-base text-secondary transition-colors duration-200 hover:border-muted"
+            type="text"
+            name="title"
+            placeholder="Task title"
+            value={task_form.title}
+            onChange={input_handler}
+            required
+          />
+        </div>
 
-          <div className="form-split">
-            <div>
-              <label className="label label-caps" htmlFor="priority">
-                priority
-              </label>
-              <select
-                id="priority"
-                className="select"
-                name="priority"
-                value={task_form.priority}
-                onChange={input_handler}
-              >
-                <option value="high">high</option>
-                <option value="low">low</option>
-                <option value="urgent">urgent</option>
-              </select>
-            </div>
+        <div className="flex flex-col gap-1.5">
+          <label
+            className="text-xs uppercase tracking-wide text-muted"
+            htmlFor="description"
+          >
+            description
+          </label>
+          <textarea
+            id="description"
+            className="w-full resize-y rounded border bg-surface px-3 py-2 text-base text-secondary transition-colors duration-200 hover:border-muted"
+            rows={4}
+            name="description"
+            placeholder="What needs to be done"
+            value={task_form.description}
+            onChange={input_handler}
+            required
+          />
+        </div>
 
-            <div>
-              <label className="label label-caps" htmlFor="status">
-                status
-              </label>
-              <select
-                id="status"
-                className="select"
-                name="status"
-                value={task_form.status}
-                onChange={input_handler}
-              >
-                <option value="pending">pending</option>
-              </select>
-              <p className="hint">New tasks always start as pending.</p>
-            </div>
-          </div>
-
-          <div>
-            <label className="label label-caps" htmlFor="manager_email">
-              manager
+        <div className="grid grid-cols-2 gap-4">
+          <div className="flex flex-col gap-1.5">
+            <label
+              className="text-xs uppercase tracking-wide text-muted"
+              htmlFor="priority"
+            >
+              priority
             </label>
             <select
-              id="manager_email"
-              className="select"
-              name="manager_email"
-              value={task_form.manager_email}
+              id="priority"
+              className="h-10 w-full cursor-pointer rounded border bg-surface px-3 text-base text-secondary transition-colors duration-200 hover:border-muted"
+              name="priority"
+              value={task_form.priority}
               onChange={input_handler}
-              required
             >
-              <option value="">select a manager</option>
-              {managers.map(function (manager) {
-                return (
-                  <option key={manager.email} value={manager.email}>
-                    {manager.name}
-                  </option>
-                );
-              })}
+              <option value="high">high</option>
+              <option value="low">low</option>
+              <option value="urgent">urgent</option>
             </select>
-            <p className="hint">
-              The manager will give this task to one of their workers.
-            </p>
+          </div>
+
+          <div className="flex flex-col gap-1.5">
+            <label
+              className="text-xs uppercase tracking-wide text-muted"
+              htmlFor="status"
+            >
+              status
+            </label>
+            <select
+              id="status"
+              className="h-10 w-full cursor-pointer rounded border bg-surface px-3 text-base text-secondary transition-colors duration-200 hover:border-muted"
+              name="status"
+              value={task_form.status}
+              onChange={input_handler}
+            >
+              <option value="pending">pending</option>
+            </select>
+            <p className="text-xs text-muted">New tasks always start as pending.</p>
           </div>
         </div>
 
-        <div className="form-actions">
-          <button
-            type="button"
-            className="btn btn-md btn-ghost"
+        <div className="flex flex-col gap-1.5">
+          <label
+            className="text-xs uppercase tracking-wide text-muted"
+            htmlFor="manager_email"
+          >
+            manager
+          </label>
+          <select
+            id="manager_email"
+            className="h-10 w-full cursor-pointer rounded border bg-surface px-3 text-base text-secondary transition-colors duration-200 hover:border-muted"
+            name="manager_email"
+            value={task_form.manager_email}
+            onChange={input_handler}
+            required
+          >
+            <option value="">select a manager</option>
+            {managers.map(function (manager) {
+              return (
+                <option key={manager.email} value={manager.email}>
+                  {manager.name}
+                </option>
+              );
+            })}
+          </select>
+          <p className="text-xs text-muted">
+            The manager will give this task to one of their workers.
+          </p>
+        </div>
+
+        <div className="flex justify-end gap-3">
+          <Buttons
+            variant="secondary"
+            text="Cancel"
             onClick={function () {
               navigate("/admin");
             }}
-          >
-            Cancel
-          </button>
-          <button type="submit" className="btn btn-md btn-primary">
-            {submitting ? "Creating Task" : "Create task"}
-          </button>
+          />
+          <Buttons
+            type="submit"
+            text="Create task"
+            load_state={submitting}
+            loading="Creating Task"
+          />
         </div>
       </form>
     </div>

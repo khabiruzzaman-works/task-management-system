@@ -1,0 +1,65 @@
+/* ==========================================================================
+   ASH colors: the only color file you need. Tailwind 4.
+   Put it next to your main CSS and import it AFTER tailwindcss:
+
+       @import "tailwindcss";
+       @import "./ash-colors.css";
+
+   Dark is the default. Light turns on with <html data-theme="light">.
+   Never write a hex in a component. Use the class names below.
+
+   Classes:
+     bg-canvas  bg-surface  bg-hover  border-line
+     text-primary  text-secondary  text-muted  text-error
+   ========================================================================== */
+
+/* ---------- the 8 values (change a hex here, nowhere else) ---------- */
+:root {
+  color-scheme: dark;
+  --canvas:      #080808;  /* canvas background */
+  --surface:      #121212;  /* surfaces, inputs, panels */
+  --hover:     #2A2A2A;  /* hover and pressed backgrounds */
+  --line:      #2A2A2A;  /* borders and dividers */
+  --primary:   #F0F0F0;  /* headings, primary button, focus ring */
+  --secondary: #C0C0C0;  /* normal body text */
+  --muted:     #8A8A8A;  /* captions, labels, dates, placeholders */
+  --error:     #C08880;  /* errors only */
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --canvas:      #F4F4F4;
+  --surface:      #EAEAEA;
+  --hover:     #D2D2D2;
+  --line:      #D2D2D2;
+  --primary:   #0A0A0A;
+  --secondary: #2A2A2A;
+  --muted:     #5C5C5C;
+  --error:     #8A4F48;
+}
+
+/* ---------- Tailwind class names ---------- */
+@theme inline {
+  --color-canvas:      var(--canvas);
+  --color-surface:      var(--surface);
+  --color-hover:     var(--hover);
+  --color-line:      var(--line);
+  --color-primary:   var(--primary);
+  --color-secondary: var(--secondary);
+  --color-muted:     var(--muted);
+  --color-error:     var(--error);
+
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+/* ---------- defaults so you don't repeat yourself ---------- */
+@layer base {
+  html { background: var(--canvas); }
+  body { background: var(--canvas); color: var(--secondary); font-family: var(--font-sans); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  * { border-color: var(--line); }                 /* "border" alone = a quiet line */
+  h1, h2, h3, h4 { color: var(--primary); font-weight: 600; }
+  ::selection { background: var(--muted); color: var(--canvas); }
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  ::placeholder { color: var(--muted); }
+}

@@ -4,6 +4,7 @@ import { login_controller } from "../controller/login.controller.js";
 import { useAuth } from "../../../context/Auth.context.jsx";
 import { useToast } from "../../../context/Notify.context.jsx";
 import Loading_screen from "../../../components/pages/Loading_screen.jsx";
+import Buttons from "../../../components/buttons/buttons.jsx";
 
 export default function Login() {
   const navigate = useNavigate();
@@ -40,67 +41,25 @@ export default function Login() {
     }
   }
   return (
-    <main className="auth">
-      <section className="auth-brand">
-        <div>
-          <span className="brand">
-            <span className="brand-mark">[#]</span>
-            Task manager
-          </span>
-        </div>
+    <main className="w-full min-h-screen bg-canvas flex justify-center items-center">
 
-        <div className="stack">
-          <p className="eyebrow">How work moves</p>
-          <h2>Every task, one clear path.</h2>
-          <ol className="auth-flow">
-            <li>
-              <span>[+]</span>
-              <span>
-                <strong>Admin</strong> creates a task and picks a manager.
-              </span>
-            </li>
-            <li>
-              <span>[&gt;]</span>
-              <span>
-                <strong>Manager</strong> gives it to a worker on their team.
-              </span>
-            </li>
-            <li>
-              <span>[&gt;]</span>
-              <span>
-                <strong>Worker</strong> does the work and submits it.
-              </span>
-            </li>
-            <li>
-              <span>[x]</span>
-              <span>
-                <strong>Admin</strong> reviews it and approves or rejects.
-              </span>
-            </li>
-          </ol>
-        </div>
 
-        <p className="faint text-xs auth-brand-note">
-          Accounts are created by your admin. There is no public sign up.
-        </p>
-      </section>
-
-      <section className="auth-panel">
-        <div className="auth-card stack">
+      <section className="w-full max-w-[25vw]">
+        <div className="flex flex-col gap-10">
           <div>
-            <h1>Log in</h1>
-            <p className="muted">Log in to continue.</p>
+            <h1 className="text-2xl text-primary capitalize">Log in</h1>
+            <p className="text-secondary text-lg">Log in to continue.</p>
           </div>
 
-          <form onSubmit={form_handler} className="card form-card">
-            <div className="form-body">
-              <div>
-                <label className="label label-caps" htmlFor="email">
+          <form onSubmit={form_handler} className="w-full flex flex-col justify-center items-center">
+            <div className="w-full flex flex-col gap-5">
+              <div className="w-full flex flex-col gap-0.5">
+                <label className="text-xs text-muted capitalize" htmlFor="email">
                   email
                 </label>
                 <input
                   id="email"
-                  className="input"
+                  className="text-primary outline-none border px-1.5 py-1 placeholder:text-muted/40 focus:border-primary transition"
                   type="email"
                   name="email"
                   placeholder="*****@khabiruzzaman.xyz"
@@ -110,13 +69,13 @@ export default function Login() {
                 />
               </div>
 
-              <div>
-                <label className="label label-caps" htmlFor="password">
+              <div className="w-full flex flex-col gap-0.5">
+                <label className="text-xs text-muted capitalize" htmlFor="password">
                   password
                 </label>
                 <input
                   id="password"
-                  className="input"
+                  className="text-primary outline-none border px-1.5 py-1 placeholder:text-muted/40 focus:border-primary transition"
                   type="password"
                   name="password"
                   placeholder="••••••••"
@@ -127,10 +86,13 @@ export default function Login() {
               </div>
             </div>
 
-            <div className="form-actions">
-              <button type="submit" className="btn btn-md btn-primary">
-                Log in
-              </button>
+            <div className="w-full flex justify-end mt-5">
+              <Buttons
+               type="submit"
+               variant="primary"
+               text={"Log In"}
+               loading="Loggin..."
+             />
             </div>
           </form>
         </div>

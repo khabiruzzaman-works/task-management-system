@@ -1,78 +1,39 @@
 import { useNavigate } from "react-router-dom";
 import { Priority_tag, Status_tag } from "./Task_badges.jsx";
 
-const PRIORITY = {
-  urgent: { edge: "edge-alert" },
-  high: { edge: "" },
-  low: { edge: "edge-quiet" },
-};
-
-
-const STATUS = {
-  pending: { dot: "", steps: 1, tone: "", card: "", title: "" },
-  in_progress: { dot: "dot-info pulse", steps: 2, tone: "steps-info", card: "", title: "" },
-  submitted: { dot: "dot-warn pulse", steps: 3, tone: "steps-warn", card: "", title: "" },
-  approved: { dot: "dot-clear", steps: 4, tone: "steps-clear", card: "", title: "" },
-  rejected: { dot: "dot-alert", steps: 4, tone: "steps-alert", card: "", title: "text-alert" },
-  canceled: { dot: "", steps: 0, tone: "", card: "task-canceled", title: "muted" },
-};
-
-export default function Task_view_card({ task, edit_path }) {
+export default function Task_view_card({ task}) {
   const navigate = useNavigate();
 
-  const priority = PRIORITY[task.priority] ?? PRIORITY.low;
-  const status = STATUS[task.status] ?? STATUS.pending;
-
   return (
-    <article className={`card card-edge ${priority.edge} ${status.card} task`}>
-      <div className="task-top">
-        <div className="task-title">
-          <span className={`dot ${status.dot}`}></span>
-          <h3 className={`truncate ${status.title}`}>{task.title}</h3>
-        </div>
-        <div className="task-tags">
-          <Priority_tag priority={task.priority} />
-          <Status_tag status={task.status} />
-        </div>
+    <article className={"w-full  flex flex-col gap-3.5 px-2 py-1"}>
+      <div className="flex justify-between">
+        <Priority_tag priority={task.priority} status={task.status} className="text-sm" />
+        <Status_tag status={task.status} className={"text-sm "}/>
       </div>
 
-      <p className="task-desc">{task.description}</p>
+      <div className="flex flex-col gap-1.5">
+        <h2 className="text-lg">{task?.title}</h2>
+        <p className="text-sm">{task?.description}</p>
+      </div>
 
-      <div className="task-foot">
-        <div className="task-meta">
-          <span className="truncate">
-            <span className="k">Worker</span>
-            <span className={task.assigned_to ? "" : "faint"}>
-              {task.assigned_to?.name ?? "not assigned yet"}
-            </span>
-          </span>
-          <span className="truncate">
-            <span className="k">Manager</span>
-            <span>{task.manager?.name}</span>
-          </span>
+      <div className="flex justify-between items-end">
+        <div className="flex gap-1.5 text-muted text-xs">
+            <span className="">Last updated at</span>
+            <span className="text-secondary font-bold">7.08 pm</span>
         </div>
-
-        <div className="task-end">
-          <div
-            className={`steps ${status.tone}`}
-            role="img"
-            aria-label={`step ${status.steps} of 4`}
-          >
-            {[1, 2, 3, 4].map(function (n) {
-              return (
-                <span key={n} className={`step ${n <= status.steps ? "step-on" : ""}`}></span>
-              );
-            })}
+        <div>
+          <div className="flex gap-1 capitalize text-muted text-xs">
+            <span>Manager:</span>
+             <span className="text-secondary font-bold">{task?.manager?.name}</span>
           </div>
-          <button
-            type="button"
-            className="btn btn-sm"
-            onClick={() => navigate(edit_path)}
-          >
-            Edit <span className="mark">[&gt;]</span>
-          </button>
+
+          <div className="flex gap-1 capitalize text-muted text-xs">
+            <span>Worker:</span>
+             <span className="text-secondary font-bold">{task?.assigned_to?.name ?? "Not assigned yet"}</span>
+          </div>
         </div>
       </div>
+
     </article>
   );
 }

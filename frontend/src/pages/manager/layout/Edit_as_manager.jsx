@@ -67,60 +67,39 @@ export default function Edit_task_as_manager() {
     the_task.status === "pending" || the_task.status === "in_progress";
 
   return (
-    <div className="w-full flex flex-col">
-      <Buttons
-        variant="ghost"
-        text="Back to panel"
-        onClick={function () {
-          navigate("/manager/tasks");
-        }}
-      />
+    <div className="w-full min-h-screen flex flex-col justify-center items-center gap-2.5">
+      <div className="w-[30vw] flex justify-between">
+        <Buttons
+          variant="secondary"
+          size="sm"
+          text="Back to panel"
+          onClick={function () {
+            navigate("/manager/tasks");
+          }}
+        />
+            <h1 className="text-2xl">Edit task</h1>
+      </div>
 
-      <form onSubmit={submit_handler} className="card form-card">
-        <div className="task-summary">
-          <div className="row">
+
+      <form onSubmit={submit_handler} className="flex flex-col gap-6 w-[30vw] rounded border bg-surface/40 p-6">
+        <div className="flex flex-col gap-5">
+          <div className="flex justify-between">
             <Priority_tag priority={the_task?.priority} />
             <Status_tag status={the_task?.status} />
           </div>
           <div>
-            <span className="label label-caps">title</span>
-            <h2>{the_task?.title}</h2>
+            <span className="text-xs text-muted capitalize">title</span>
+            <h2 className="text-lg">{the_task?.title}</h2>
           </div>
-          <div>
-            <span className="label label-caps">description</span>
-            <p className="muted">{the_task?.description}</p>
-          </div>
-          <div className="facts">
-            <div>
-              <span className="label label-caps">manager</span>
-              <span>{the_task?.manager?.name}</span>
-            </div>
-            <div>
-              <span className="label label-caps">worker</span>
-              <span className={the_task?.assigned_to ? "" : "faint"}>
-                {the_task?.assigned_to?.name ?? "not assigned yet"}
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <div className="form-body">
-          <div>
-            <label className="label label-caps" htmlFor="status">
-              status
-            </label>
-            <select
-              id="status"
-              className="select"
-              name="status"
-              disabled={true}
-              value={form.status ?? the_task.status}
-              onChange={input_handler}
-            ></select>
+          <div className="">
+            <span className="text-xs text-muted capitalize">description</span>
+            <p className="text-sm text-secondary">{the_task?.description}</p>
           </div>
 
-          <div>
-            <label className="label label-caps" htmlFor="worker_email">
+
+
+          <div className="flex gap-1.5 items-center">
+            <label className="text-xs text-muted capitalize" htmlFor="worker_email">
               worker
             </label>
             <select
@@ -129,33 +108,34 @@ export default function Edit_task_as_manager() {
               name="worker_email"
               disabled={!can_change_worker}
               value={form?.worker_email ?? the_task?.assigned_to?.email}
-              className="select"
+              className="py-1.5 cursor-pointer border pr-1 outline-none focus-within::border-primary hover:border-secondary transition"
             >
-              <option value={""}> Select a worker</option>
+              <option value={""} className="px-1 py-0.5"> Select a worker</option>
               {worker.map(function (user) {
                 return (
-                  <option key={user?.email} value={user?.email}>
+                  <option key={user?.email} value={user?.email} className="px-1 py-0.5">
                     {user?.name}
                   </option>
                 );
               })}
             </select>
-          </div>
         </div>
 
-        <div className="form-actions">
-          <button
-            type="button"
-            className="btn btn-md btn-ghost"
+
+        <div className="w-full flex justify-between gap-3">
+          <Buttons
+            variant="secondary"
+            text="Cancel"
             onClick={function () {
               navigate("/manager/tasks");
             }}
-          >
-            Cancel
-          </button>
-          <button className="btn btn-md btn-primary" type="submit">
-            Save changes
-          </button>
+          />
+          <Buttons
+            type="submit"
+            text="Save changes"
+            loading="Saving changes"
+          />
+        </div>
         </div>
       </form>
     </div>

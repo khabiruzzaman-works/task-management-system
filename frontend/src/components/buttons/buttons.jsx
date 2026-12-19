@@ -1,8 +1,8 @@
 const button_type = {
-  primary:"bg-accent text-on-accent border-accent font-bold hover:bg-accent/90",
-  secondary: "bg-raised text-fg border-line-strong hover:bg-overlay",
-  danger:"bg-alert/10 text-alert border-alert/45 hover:bg-alert/20 hover:border-alert",
-  ghost:"bg-transparent text-muted border-transparent hover:bg-overlay hover:text-fg",
+  primary:"bg-primary text-canvas text-on-primary border-primary font-bold hover:bg-primary/90",
+  secondary: "bg-canvas text-primary border-line hover:bg-hover",
+  danger:"bg-canvas text-error border-error/45 hover:text-error/20 hover:border-error",
+  // ghost:"bg-transparent text-muted border-transparent hover:bg-overlay hover:text-fg",
 };
 
 const button_size = {
