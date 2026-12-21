@@ -22,8 +22,6 @@ import Dashboard from "./components/pages/Dashboard.jsx";
 import Tasks from "./components/pages/Tasks.jsx";
 import Employees_admin from "./pages/admin/components/Employees_admin.jsx";
 import Employees_manager from "./pages/manager/components/Employees_manager.jsx";
-import Admin_dashboard from "./pages/admin/components/Admin_dashboard.jsx";
-import Manager_dashboard from "./pages/manager/components/Manager_dashboard.jsx";
 
 export {
   Admin,
@@ -50,6 +48,4 @@ export {
   Tasks,
   Employees_admin,
   Employees_manager,
-  Admin_dashboard,
-  Manager_dashboard,
 };
